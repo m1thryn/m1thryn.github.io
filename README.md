@@ -8,7 +8,7 @@ Built on [Astro Micro](https://astro.build/themes/details/astro-micro/) and [Dre
 
 ## Features
 
-- **Static site generation** via [Astro v6](https://astro.build)
+- **Static site generation** via [Astro v7](https://astro.build)
 - **Syntax highlighting** with [Expressive Code](https://expressive-code.com) — GitHub light and dark themes, line numbers, collapsible sections
 - **Math rendering** via [KaTeX](https://katex.org)
 - **Full-text search** powered by [Pagefind](https://pagefind.app)
@@ -32,7 +32,8 @@ Requires [Docker](https://www.docker.com) and the [devcontainer CLI](https://git
 # Open a shell inside it
 ./devcontainer.sh shell
 
-# Then run the dev server from inside the container
+# Install the pinned dependencies and start the server inside the container
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -40,7 +41,7 @@ The `devcontainer.sh` script also supports `stop`, `rebuild`, `destroy`, `exec`,
 
 ### Locally
 
-Requires [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io) 11.
+Requires [Node.js](https://nodejs.org) 22.23.4 or later and [pnpm](https://pnpm.io) 12.
 
 ```shell
 pnpm install   # install dependencies
@@ -59,7 +60,7 @@ pnpm format      # auto-format with Prettier
 
 ## Maintenance
 
-Use the devcontainer for dependency maintenance so Node and pnpm match CI. From inside the container:
+The project pins pnpm and its Node runtime in `package.json`. Use the devcontainer for dependency maintenance. From inside the container:
 
 ```shell
 corepack up                    # update pinned pnpm within the current major

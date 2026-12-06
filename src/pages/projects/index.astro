@@ -30,31 +30,21 @@ const tags = projects
       </h1>
 
       <nav class="animate flex flex-wrap gap-4">
-        {
-          tags.map((tag) => (
-            <Link
-              href={`/projects/tags/${tag}`}
-              className="text-base text-light-muted dark:text-dark-muted"
-            >
-              #{tag}
-            </Link>
-          ))
-        }
+        {tags.map((tag) => <Link
+          href={`/projects/tags/${tag}`}
+          className="text-base text-light-muted dark:text-dark-muted"
+        >
+          #{tag}
+        </Link>)}
       </nav>
 
-      {
-        projects.length === 0 && (
-          <p>New projects will appear here as I publish them.</p>
-        )
-      }
+      {projects.length === 0 && <p>
+        New projects will appear here as I publish them.
+      </p>}
       <ul class="animate not-prose flex flex-col gap-3">
-        {
-          projects.map((project) => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))
-        }
+        {projects.map((project) => <li>
+          <ArrowCard entry={project} />
+        </li>)}
       </ul>
     </div>
   </Container>

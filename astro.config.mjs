@@ -1,3 +1,4 @@
+import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import { pluginCollapsibleSections } from "@expressive-code/plugin-collapsible-sections";
@@ -14,6 +15,8 @@ import remarkMath from "remark-math";
 // https://astro.build/config
 export default defineConfig({
   site: "https://m1thryn.github.io",
+
+  compressHTML: true,
 
   // The order of integrations is important here.
   integrations: [
@@ -33,23 +36,25 @@ export default defineConfig({
   ],
 
   markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [
-      rehypeKatex,
-      rehypeSlug, // ToC adds IDs, but that happens too late for the autolink plugin.
-      [
-        rehypeAutolinkHeadings,
-        {
-          behavior: "prepend",
-          headingProperties: {
-            className: ["section-anchor"],
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [
+        rehypeKatex,
+        rehypeSlug, // ToC adds IDs, but that happens too late for the autolink plugin.
+        [
+          rehypeAutolinkHeadings,
+          {
+            behavior: "prepend",
+            headingProperties: {
+              className: ["section-anchor"],
+            },
+            properties: {
+              className: ["section-anchor-link"],
+            },
           },
-          properties: {
-            className: ["section-anchor-link"],
-          },
-        },
+        ],
       ],
-    ],
+    }),
     shikiConfig: {
       themes: {
         light: "github-light",

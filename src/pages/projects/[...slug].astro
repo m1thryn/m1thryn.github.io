@@ -63,48 +63,36 @@ const socials = project.data.socials ?? [];
       </h1>
 
       <nav class="flex gap-2">
-        {
-          tags.map((tag) => (
-            <Link
-              href={`/projects/tags/${tag}`}
-              className="font-semibold text-light-muted dark:text-dark-muted"
-            >
-              #{tag}
-            </Link>
-          ))
-        }
+        {tags.map((tag) => <Link
+          href={`/projects/tags/${tag}`}
+          className="font-semibold text-light-muted dark:text-dark-muted"
+        >
+          #{tag}
+        </Link>)}
         {tags.length > 0 && links.length > 0 && <span>&bull;</span>}
-        {
-          links.length > 0 &&
-            links
-              .map(({ href, text }) => (
-                <Link href={href} external>
-                  {text}
-                </Link>
-              ))
-              .reduce((prev, curr) => [prev, " / ", curr])
-        }
-        {
-          socials.length > 0 && (
-            <>
-              {(links.length > 0 || tags.length > 0) && <span>&bull;</span>}
-              Discuss on
-              {socials.toSorted().map((social) => (
-                <Link
-                  href={social}
-                  className="fill-black/75 dark:fill-dark-text hover:fill-black dark:hover:fill-dark-text w-[1em]"
-                  external
-                  hideExternalIcon
-                >
-                  <span
-                    class="[&>svg]:inline [&>svg]:align-baseline"
-                    set:html={iconForSocial(social)}
-                  />
-                </Link>
-              ))}
-            </>
-          )
-        }
+        {links.length > 0 &&
+          links
+            .map(({ href, text }) => <Link href={href} external>
+              {text}
+            </Link>)
+            .reduce((prev, curr) => [prev, " / ", curr])}
+        {socials.length > 0 && (
+          <>
+            {(links.length > 0 || tags.length > 0) && <span>&bull;</span>}
+            Discuss on
+            {socials.toSorted().map((social) => <Link
+              href={social}
+              className="fill-black/75 dark:fill-dark-text hover:fill-black dark:hover:fill-dark-text w-[1em]"
+              external
+              hideExternalIcon
+            >
+              <span
+                class="[&>svg]:inline [&>svg]:align-baseline"
+                set:html={iconForSocial(social)}
+              />
+            </Link>)}
+          </>
+        )}
       </nav>
     </div>
     <TableOfContents headings={headings} />

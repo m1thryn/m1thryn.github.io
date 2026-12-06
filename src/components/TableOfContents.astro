@@ -34,7 +34,9 @@ function buildToc(headings: Heading[]) {
   <summary>Table of Contents</summary>
   <nav>
     <ul class="table-of-contents-list py-3">
-      {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
+      {toc.map((heading) => (
+        <TableOfContentsHeading heading={heading} />
+      ))}
     </ul>
   </nav>
 </details>

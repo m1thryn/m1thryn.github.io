@@ -4,22 +4,18 @@ import Link from "@/components/Link.astro";
 ---
 
 <ul class="not-prose space-y-2 text-lg">
-  {
-    SOCIALS.map((SOCIAL) => (
-      <li class="flex gap-x-2 text-nowrap">
-        <Link
-          href={SOCIAL.HREF}
-          external
-          aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
-        >
-          {Boolean(SOCIAL.ICON) && (
-            <span class="hover:dark:text-dark-text" set:html={SOCIAL.ICON} />
-          )}
-          {SOCIAL.NAME}
-        </Link>
-      </li>
-    ))
-  }
+  {SOCIALS.map((SOCIAL) => <li class="flex gap-x-2 text-nowrap">
+    <Link
+      href={SOCIAL.HREF}
+      external
+      aria-label={`${SITE.TITLE} on ${SOCIAL.NAME}`}
+    >
+      {Boolean(SOCIAL.ICON) && (
+        <span class="hover:dark:text-dark-text" set:html={SOCIAL.ICON} />
+      )}
+      {SOCIAL.NAME}
+    </Link>
+  </li>)}
 
   <li class="line-clamp-1">
     <Link href="/rss.xml" external aria-label="RSS feed">
@@ -36,8 +32,8 @@ import Link from "@/components/Link.astro";
           stroke-linejoin="round"
           d="M12.75 19.5v-.75a7.5 7.5 0 0 0-7.5-7.5H4.5m0-6.75h.75c7.87 0 14.25 6.38 14.25 14.25v.75M6 18.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
         ></path>
-      </svg>RSS</Link
-    >
+      </svg
+      >RSS</Link>
   </li>
 
   <li class="line-clamp-1">
@@ -61,7 +57,8 @@ import Link from "@/components/Link.astro";
         <path
           d="M20.677 4.117A1.996 1.996 0 0 0 20 4H4c-.225 0-.44.037-.642.105l.758.607L12 10.742 19.9 4.7l.777-.583Z"
         ></path>
-      </svg><span class="email email-text">{SITE.EMAIL}</span>
+      </svg
+      ><span class="email email-text">{SITE.EMAIL}</span>
     </Link>
   </li>
 </ul>

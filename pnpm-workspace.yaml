@@ -2,9 +2,9 @@ minimumReleaseAge: 1440
 engineStrict: true
 
 allowBuilds:
-  better-sqlite3: true
-  esbuild: true
   sharp: true
 
 overrides:
+  "@tailwindcss/typography>postcss-selector-parser": ^6.1.5
+  "katex@<0.18.2": ^0.19.1
   yaml: ^2.8.4

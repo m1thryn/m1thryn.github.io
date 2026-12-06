@@ -34,18 +34,14 @@ const tags = projects
       </h1>
 
       <ul class="animate not-prose flex flex-col gap-3">
-        {
-          tags.map((tag) => (
-            <li>
-              <Link
-                href={`/projects/tags/${tag}`}
-                className="text-base font-semibold text-light-muted dark:text-dark-muted"
-              >
-                #{tag}
-              </Link>
-            </li>
-          ))
-        }
+        {tags.map((tag) => <li>
+          <Link
+            href={`/projects/tags/${tag}`}
+            className="text-base font-semibold text-light-muted dark:text-dark-muted"
+          >
+            #{tag}
+          </Link>
+        </li>)}
       </ul>
     </div>
   </Container>

@@ -21,9 +21,9 @@ const blog = defineCollection({
 const projects = defineCollection({
   loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
   schema: baseSchema.extend({
-    demoURL: z.string().url().optional(),
-    repoURL: z.string().url().optional(),
-    packageURL: z.string().url().optional(),
+    demoURL: z.url().optional(),
+    repoURL: z.url().optional(),
+    packageURL: z.url().optional(),
   }),
 });
 

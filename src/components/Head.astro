@@ -3,6 +3,7 @@ import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 
 import "@fontsource/geist-sans";
+import "katex/dist/katex.min.css";
 
 interface Props {
   title: string;
@@ -48,36 +49,22 @@ const canonicalURL = new URL(canonicalPath, Astro.site);
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{
-  imageUrl && (
-    <meta property="og:image" content={new URL(imageUrl, Astro.url)} />
-  )
-}
+{imageUrl && (
+  <meta property="og:image" content={new URL(imageUrl, Astro.url)} />
+)}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary" />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-{
-  imageUrl && (
-    <meta property="twitter:image" content={new URL(imageUrl, Astro.url)} />
-  )
-}
+{imageUrl && (
+  <meta property="twitter:image" content={new URL(imageUrl, Astro.url)} />
+)}
 
 <!-- PageFind -->
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
 <script is:inline src="/pagefind/pagefind-ui.js"></script>
-
-<!-- Get the latest one from: https://katex.org/docs/browser -->
-<link
-  rel="preload"
-  as="style"
-  onload="this.onload=null;this.rel='stylesheet'"
-  href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
-  integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+"
-  crossorigin="anonymous"
-/>
 
 <link rel="stylesheet" href="/fonts/nerd-fonts.css" />
 

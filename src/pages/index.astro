@@ -39,40 +39,27 @@ const [blog, projects] = await Promise.all([
 
     <section class="home-section">
       <div class="section-heading">
-        <h2>Latest posts</h2><a href="/blog"
-          >All posts <span aria-hidden="true">↗</span></a
-        >
+        <h2>Latest posts</h2>
+        <a href="/blog">All posts <span aria-hidden="true">↗</span></a>
       </div>
       <ul class="entry-list">
-        {
-          blog.map((post) => (
-            <li>
-              <ArrowCard entry={post} />
-            </li>
-          ))
-        }
+        {blog.map((post) => <li>
+          <ArrowCard entry={post} />
+        </li>)}
       </ul>
     </section>
 
-    {
-      projects.length > 0 && (
-        <section class="home-section">
-          <div class="section-heading">
-            <h2>Recent projects</h2>
-            <a href="/projects">
-              All projects <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <ul class="entry-list">
-            {projects.map((project) => (
-              <li>
-                <ArrowCard entry={project} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    {projects.length > 0 && <section class="home-section">
+      <div class="section-heading">
+        <h2>Recent projects</h2>
+        <a href="/projects"> All projects <span aria-hidden="true">↗</span> </a>
+      </div>
+      <ul class="entry-list">
+        {projects.map((project) => <li>
+          <ArrowCard entry={project} />
+        </li>)}
+      </ul>
+    </section>}
 
     <section class="contact-row" aria-labelledby="contact-title">
       <div>
@@ -83,7 +70,8 @@ const [blog, projects] = await Promise.all([
         <span class="email email-text">{SITE.EMAIL}</span>
       </a>
       <noscript
-        ><a class="email-card" href="/about#contact-heading">Get in touch</a
+        ><a class="email-card" href="/about#contact-heading"
+          >Get in touch</a
         ></noscript
       >
     </section>

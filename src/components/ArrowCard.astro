@@ -13,9 +13,9 @@ const tags = entry.data.tags ?? [];
 
 <a href={`/${entry.collection}/${entry.id}`} class="entry-card">
   <div class="entry-meta">
-    <FormattedDate date={entry.data.date} />{
-      tags.map((tag) => <span>#{tag}</span>)
-    }
+    <FormattedDate date={entry.data.date} />{tags.map((tag) => <span
+      >#{tag}</span
+    >)}
   </div>
   <div class="entry-title">{entry.data.title}</div>
   <p>{entry.data.description}</p>

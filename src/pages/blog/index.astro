@@ -41,37 +41,27 @@ const years = Object.keys(postsMap).sort((a, b) => parseInt(b) - parseInt(a));
       </h1>
 
       <nav class="animate flex gap-4">
-        {
-          tags.map((tag) => (
-            <Link
-              href={`/blog/tags/${tag}`}
-              className="text-base text-light-muted dark:text-dark-muted"
-            >
-              #{tag}
-            </Link>
-          ))
-        }
+        {tags.map((tag) => <Link
+          href={`/blog/tags/${tag}`}
+          className="text-base text-light-muted dark:text-dark-muted"
+        >
+          #{tag}
+        </Link>)}
       </nav>
 
       <div class="space-y-4">
-        {
-          years.map((year) => (
-            <section class="animate space-y-2">
-              <div class="text-light-text dark:text-dark-text font-semibold">
-                {year}
-              </div>
-              <div>
-                <ul class="not-prose flex flex-col gap-3">
-                  {postsMap[year].map((post) => (
-                    <li>
-                      <ArrowCard entry={post} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ))
-        }
+        {years.map((year) => <section class="animate space-y-2">
+          <div class="text-light-text dark:text-dark-text font-semibold">
+            {year}
+          </div>
+          <div>
+            <ul class="not-prose flex flex-col gap-3">
+              {postsMap[year].map((post) => <li>
+                <ArrowCard entry={post} />
+              </li>)}
+            </ul>
+          </div>
+        </section>)}
       </div>
     </div>
   </Container>

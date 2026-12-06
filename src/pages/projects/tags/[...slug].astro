@@ -53,13 +53,9 @@ export async function getStaticPaths() {
       </h1>
 
       <ul class="animate not-prose flex flex-col gap-3">
-        {
-          taggedProjects.map((project) => (
-            <li>
-              <ArrowCard entry={project} />
-            </li>
-          ))
-        }
+        {taggedProjects.map((project) => <li>
+          <ArrowCard entry={project} />
+        </li>)}
       </ul>
     </div>
   </Container>
