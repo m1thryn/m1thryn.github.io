@@ -20,7 +20,9 @@ export default defineConfig({
     sitemap(),
     pagefind(),
     expressiveCode({
-      themes: ["catppuccin-latte", "catppuccin-frappe"],
+      themes: ["github-light", "github-dark"],
+      useDarkModeMediaQuery: false,
+      themeCssSelector: (theme) => (theme.type === "dark" ? ".dark" : false),
       plugins: [pluginLineNumbers(), pluginCollapsibleSections()],
       styleOverrides: {
         codeFontFamily:
@@ -50,13 +52,17 @@ export default defineConfig({
     ],
     shikiConfig: {
       themes: {
-        light: "catppuccin-latte",
-        dark: "catppuccin-frappe",
+        light: "github-light",
+        dark: "github-dark",
       },
     },
   },
 
   vite: {
+    optimizeDeps: {
+      // Serve the ESM pieces directly so visiting the 404 page late in dev works.
+      exclude: ["ascii.rest"],
+    },
     plugins: [tailwindcss()],
   },
 });

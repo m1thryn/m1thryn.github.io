@@ -41,18 +41,18 @@ export async function getStaticPaths() {
 >
   <Container>
     <div class="animate">
-      <BackToPrevious href="..">Back to projects</BackToPrevious>
+      <BackToPrevious href="/projects">Back to projects</BackToPrevious>
     </div>
 
-    <div class="mt-10 mb-2 space-y-10">
+    <div class="mt-10 mb-2 space-y-6">
       <h1
-        class="animate text-tn-day-text dark:text-tn-text text-3xl font-semibold"
+        class="animate text-light-text dark:text-dark-text listing-title font-semibold"
       >
         Projects tagged with
-        <span class="text-tn-day-muted dark:text-tn-muted">#{tag}</span>
+        <span class="text-light-muted dark:text-dark-muted">#{tag}</span>
       </h1>
 
-      <ul class="animate not-prose flex flex-col gap-4">
+      <ul class="animate not-prose flex flex-col gap-3">
         {
           taggedProjects.map((project) => (
             <li>

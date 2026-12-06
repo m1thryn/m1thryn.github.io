@@ -2,89 +2,173 @@
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/Container.astro";
 import Link from "@/components/Link.astro";
+import publicKey from "@/assets/gpg-public-key.asc?raw";
+import publicKeyUrl from "@/assets/gpg-public-key.asc?url&no-inline";
 import Socials from "@/components/Socials.astro";
 ---
 
-<Layout title="About me" description="All about me" route="about">
+<Layout
+  title="About me"
+  description="Meet Ian, a Seattle-based security engineer on ExtraHop’s threat research team."
+  route="about"
+>
   <Container>
-    <h1 class="animate text-tn-day-text dark:text-tn-text font-semibold">
-      About me 🧑‍💻
-    </h1>
-
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <span class="animate">
-            <p>Hi, I'm Ian.</p>
-
-            <p>
-              I'm currently a security engineer on
-              <Link external href="https://www.extrahop.com/">
-                Extrahop Network's
-              </Link>
-              threat research team where I investigate threat actors and their TTPs.
-            </p>
-            <p>
-              I enjoy playing CTFs and have
-              <Link external href="https://attack.mitre.org/software/S1040/">
-                contributed
-              </Link>
-              to MITRE ATT&CK.
-            </p>
-            <p>
-              Catch me at Def Con, BSides Seattle, HushCon, BlueHat, BlackHat,
-              CYBERWARCON, SLUETHCON, Wild West Hacking Fest, and other cons
-              near you!
-            </p>
-          </span>
+    <div class="profile">
+      <div class="profile-intro">
+        <h1>Hi, I’m <em>Ian.</em></h1>
+        <p class="location">Security engineer · Seattle, WA</p>
+      </div>
+      <div class="profile-body">
+        <article class="bio">
+          <p>
+            I’m on the threat research team at
+            <Link external href="https://www.extrahop.com/">ExtraHop</Link>,
+            where I investigate threat actors and the tactics, techniques, and
+            procedures they use.
+          </p>
+          <p>
+            I enjoy playing CTFs and have
+            <Link external href="https://attack.mitre.org/software/S1040/"
+              >contributed to MITRE ATT&amp;CK</Link
+            >.
+          </p>
+          <h2>Around the community</h2>
+          <p>
+            Catch me at DEF CON, BSides Seattle, HushCon, BlueHat, Black Hat,
+            CYBERWARCON, SLUETHCON, Wild West Hacking Fest, and other cons near
+            you!
+          </p>
         </article>
-
-        <section>
-          <div class="flex flex-wrap items-center justify-between gap-y-2">
-            <h2 class="text-tn-day-text dark:text-tn-text font-semibold">
-              Socials
-            </h2>
-          </div>
-
-          <article>
-            <span class="animate">
-              <p>
-                <Socials />
-              </p>
-            </span>
-          </article>
+        <section class="contact" aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Get in touch</h2>
+          <Socials />
         </section>
+      </div>
 
-        <section>
-          <div class="flex flex-wrap items-center justify-between gap-y-2">
-            <h2 class="text-tn-day-text dark:text-tn-text font-semibold">
-              GPG
-            </h2>
-          </div>
-
-          <article>
-            <span class="animate">
-              <p>
-                <pre
-                  class="bg-tn-day-surface text-tn-day-text dark:bg-tn-bg-dark dark:text-tn-text"><code>-----BEGIN PGP PUBLIC KEY BLOCK-----
-Comment: 841D 1C12 E67F AFD5 992B  043A C8BD F17B 8B3C 1124
-
-mDMEZYR5qxYJKwYBBAHaRw8BAQdAuSEPN/ZpmLQvBpUyGAk4Jny7mH/o9sq39WUG
-6gB73aG0I0lhbiBNY2theSA8aXAubWNrYXlAcHJvdG9ubWFpbC5jb20+iJMEExYK
-ADsWIQSEHRwS5n+v1ZkrBDrIvfF7izwRJAUCZYR5qwIbAwULCQgHAgIiAgYVCgkI
-CwIEFgIDAQIeBwIXgAAKCRDIvfF7izwRJI/vAQDxTU35d4O56Saii2G4cIffwVkN
-oDWJplm9pCr95ftwSgEAqE3jh0m5mZ5yhLuR/3SWYQZfB6i/+KpX6J58P9iAQwG4
-OARlhHmrEgorBgEEAZdVAQUBAQdA4SpgEu3CLW6J7c/ljtGToKHb6xale7VQHszj
-nmYrzScDAQgHiHgEGBYKACAWIQSEHRwS5n+v1ZkrBDrIvfF7izwRJAUCZYR5qwIb
-DAAKCRDIvfF7izwRJKjxAQDHlthidvj8itvJcfY/qQ/xMsCKnTWGAy05xozcw4JM
-xgEA8Ozj2zEQkcJ2YnK29KcCdppSUYA6mPk+TnE75gHJzQo=
-=bonf
------END PGP PUBLIC KEY BLOCK-----</code></pre>
-              </p>
-            </span>
-          </article>
-        </section>
+      <section class="public-key" aria-labelledby="key-heading">
+        <div class="key-heading">
+          <h2 id="key-heading">GPG public key</h2>
+          <a href={publicKeyUrl} download="ian-mckay-public-key.asc"
+            >Download .asc</a
+          >
+        </div>
+        <p class="fingerprint">
+          <span>Fingerprint</span>
+          <code>841D 1C12 E67F AFD5 992B 043A C8BD F17B 8B3C 1124</code>
+        </p>
+        <details>
+          <summary>View full key</summary>
+          <pre><code>{publicKey.trimEnd()}</code></pre>
+        </details>
       </section>
     </div>
-  </Container></Layout
->
+  </Container>
+</Layout>
+
+<style>
+  .profile {
+    max-width: 50rem;
+    margin-inline: auto;
+  }
+  .profile-intro {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1.25rem;
+  }
+  .profile h1 {
+    font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+  }
+  .profile h1 em {
+    color: var(--link);
+    font-family: Georgia, serif;
+  }
+  .location {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font: 0.875rem/1.4 var(--font-mono);
+  }
+  .profile-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: 1.5rem;
+  }
+  .bio {
+    font-size: var(--article-font-size, 1rem);
+    line-height: 1.6;
+  }
+  .profile h2 {
+    margin: 0 0 0.5rem;
+    font: 600 1rem/1.4 var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+  .bio p {
+    margin: 0 0 0.85em;
+  }
+  .bio h2 {
+    margin-top: 1.5rem;
+  }
+  .contact {
+    min-width: 0;
+  }
+  .contact :global(ul) {
+    font-size: 0.9rem;
+  }
+  .public-key {
+    margin-top: 1.75rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .key-heading,
+  .fingerprint {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+  }
+  .key-heading {
+    justify-content: space-between;
+  }
+  .key-heading h2 {
+    margin: 0;
+  }
+  .key-heading a,
+  .public-key summary {
+    color: var(--link);
+    font: 0.875rem/1.5 var(--font-mono);
+  }
+  .key-heading a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .fingerprint {
+    margin-block: 0.75rem;
+    font: 0.875rem/1.5 var(--font-mono);
+  }
+  .fingerprint span {
+    color: var(--muted);
+  }
+  .public-key summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+  .public-key pre {
+    margin-top: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-inline-start: 2px solid var(--link);
+    background: var(--hover);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: var(--code-font-size, 0.875rem)/1.5 var(--font-mono);
+  }
+  @media (max-width: 700px) {
+    .profile-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .contact {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+  }
+</style>

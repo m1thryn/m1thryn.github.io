@@ -9,14 +9,14 @@ Built on [Astro Micro](https://astro.build/themes/details/astro-micro/) and [Dre
 ## Features
 
 - **Static site generation** via [Astro v6](https://astro.build)
-- **Syntax highlighting** with [Expressive Code](https://expressive-code.com) — Catppuccin Latte/Frappé themes, line numbers, collapsible sections
+- **Syntax highlighting** with [Expressive Code](https://expressive-code.com) — GitHub light and dark themes, line numbers, collapsible sections
 - **Math rendering** via [KaTeX](https://katex.org)
 - **Full-text search** powered by [Pagefind](https://pagefind.app)
-- **Open Graph images** generated at build time with [astro-og-canvas](https://github.com/delucis/astro-og-canvas)
+- **Link previews** with Open Graph titles and descriptions
 - **Comments** via [Giscus](https://giscus.app)
 - **RSS feed** and **sitemap** included
 - **MDX** support for rich content
-- [Geist Sans](https://vercel.com/font) and [Geist Mono](https://vercel.com/font) fonts
+- [Geist Sans](https://vercel.com/font) and Ubuntu Mono fonts
 - Styled with [Tailwind CSS](https://tailwindcss.com)
 
 ## Getting Started
@@ -40,7 +40,7 @@ The `devcontainer.sh` script also supports `stop`, `rebuild`, `destroy`, `exec`,
 
 ### Locally
 
-Requires [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io).
+Requires [Node.js](https://nodejs.org) 22.12 or later and [pnpm](https://pnpm.io) 11.
 
 ```shell
 pnpm install   # install dependencies
@@ -101,7 +101,7 @@ All content lives in `src/content/` as `.md` or `.mdx` files. The filename becom
 title: My Post Title       # required
 description: A summary     # required
 date: 2026-01-15           # required — publication date
-updated: 2026-02-01        # optional — shows "last updated" date
+updated: 2026-02-01        # optional — last update date for the RSS feed
 draft: true                # optional — excludes from production build
 archive: true              # optional — marks post as archived
 tags: [security, ctf]      # optional

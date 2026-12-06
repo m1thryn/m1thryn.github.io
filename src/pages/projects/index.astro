@@ -22,9 +22,9 @@ const tags = projects
   route="projects"
 >
   <Container>
-    <div class="space-y-10">
+    <div class="mx-auto max-w-3xl space-y-6">
       <h1
-        class="animate text-tn-day-text dark:text-tn-text text-3xl font-semibold"
+        class="animate text-light-text dark:text-dark-text listing-title font-semibold"
       >
         Projects
       </h1>
@@ -34,7 +34,7 @@ const tags = projects
           tags.map((tag) => (
             <Link
               href={`/projects/tags/${tag}`}
-              className="text-xl text-tn-day-muted dark:text-tn-muted"
+              className="text-base text-light-muted dark:text-dark-muted"
             >
               #{tag}
             </Link>
@@ -42,7 +42,12 @@ const tags = projects
         }
       </nav>
 
-      <ul class="animate not-prose flex flex-col gap-4">
+      {
+        projects.length === 0 && (
+          <p>New projects will appear here as I publish them.</p>
+        )
+      }
+      <ul class="animate not-prose flex flex-col gap-3">
         {
           projects.map((project) => (
             <li>

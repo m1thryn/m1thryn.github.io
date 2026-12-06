@@ -25,9 +25,9 @@ const {
   href={href}
   target={external ? "_blank" : "_self"}
   class={cn(
-    "inline-block text-current hover:text-tn-day-text focus-visible:text-tn-day-text dark:hover:text-tn-text dark:focus-visible:text-tn-text",
+    "inline-block text-current hover:text-light-text focus-visible:text-light-text dark:hover:text-dark-text dark:focus-visible:text-dark-text",
     underline &&
-      "underline decoration-tn-day-blue dark:decoration-tn-blue underline-offset-[3px] decoration-1 hover:decoration-2",
+      "text-light-link dark:text-dark-link underline decoration-light-link dark:decoration-dark-link underline-offset-[3px] decoration-1 hover:decoration-2",
     group && "group",
     Boolean(className) && className,
   )}

@@ -29,7 +29,7 @@ function buildToc(headings: Heading[]) {
 
 <details
   open
-  class="animate border-tn-day-border bg-tn-day-card dark:border-tn-border rounded-lg border dark:bg-transparent"
+  class="animate border-light-border bg-light-card dark:border-dark-border dark:bg-dark-card rounded-lg border"
 >
   <summary>Table of Contents</summary>
   <nav>
@@ -47,10 +47,10 @@ function buildToc(headings: Heading[]) {
   }
 
   summary:hover {
-    @apply bg-tn-day-surface dark:bg-tn-surface;
+    @apply bg-light-surface dark:bg-dark-surface;
   }
 
   details[open] summary {
-    @apply bg-tn-day-surface dark:bg-tn-surface;
+    @apply bg-light-surface dark:bg-dark-surface;
   }
 </style>

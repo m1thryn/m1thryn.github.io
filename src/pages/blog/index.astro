@@ -33,9 +33,9 @@ const years = Object.keys(postsMap).sort((a, b) => parseInt(b) - parseInt(a));
 
 <Layout title={BLOG.TITLE} description={BLOG.DESCRIPTION} route="blog">
   <Container>
-    <div class="space-y-10">
+    <div class="mx-auto max-w-3xl space-y-6">
       <h1
-        class="animate text-tn-day-text dark:text-tn-text text-3xl font-semibold"
+        class="animate text-light-text dark:text-dark-text listing-title font-semibold"
       >
         Posts
       </h1>
@@ -45,7 +45,7 @@ const years = Object.keys(postsMap).sort((a, b) => parseInt(b) - parseInt(a));
           tags.map((tag) => (
             <Link
               href={`/blog/tags/${tag}`}
-              className="text-xl text-tn-day-muted dark:text-tn-muted"
+              className="text-base text-light-muted dark:text-dark-muted"
             >
               #{tag}
             </Link>
@@ -56,12 +56,12 @@ const years = Object.keys(postsMap).sort((a, b) => parseInt(b) - parseInt(a));
       <div class="space-y-4">
         {
           years.map((year) => (
-            <section class="animate space-y-4">
-              <div class="text-tn-day-text dark:text-tn-text font-semibold">
+            <section class="animate space-y-2">
+              <div class="text-light-text dark:text-dark-text font-semibold">
                 {year}
               </div>
               <div>
-                <ul class="not-prose flex flex-col gap-4">
+                <ul class="not-prose flex flex-col gap-3">
                   {postsMap[year].map((post) => (
                     <li>
                       <ArrowCard entry={post} />

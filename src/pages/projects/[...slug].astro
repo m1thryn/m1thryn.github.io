@@ -50,15 +50,15 @@ const socials = project.data.socials ?? [];
     </div>
     <div class="animate my-10 space-y-1">
       <div class="flex items-center gap-1.5">
-        <div class="font-base text-sm">
+        <div class="text-sm">
           <FormattedDate date={project.data.date} />
         </div>
         &bull;
-        <div class="font-base text-sm">
+        <div class="text-sm">
           {readingTime(project.body ?? "")}
         </div>
       </div>
-      <h1 class="text-tn-day-text dark:text-tn-text text-3xl font-semibold">
+      <h1 class="text-light-text dark:text-dark-text text-3xl font-semibold">
         {project.data.title}
       </h1>
 
@@ -67,7 +67,7 @@ const socials = project.data.socials ?? [];
           tags.map((tag) => (
             <Link
               href={`/projects/tags/${tag}`}
-              className="font-semibold text-tn-day-muted dark:text-tn-muted"
+              className="font-semibold text-light-muted dark:text-dark-muted"
             >
               #{tag}
             </Link>
@@ -92,7 +92,7 @@ const socials = project.data.socials ?? [];
               {socials.toSorted().map((social) => (
                 <Link
                   href={social}
-                  className="fill-black/75 dark:fill-tn-text hover:fill-black dark:hover:fill-tn-text w-[1em]"
+                  className="fill-black/75 dark:fill-dark-text hover:fill-black dark:hover:fill-dark-text w-[1em]"
                   external
                   hideExternalIcon
                 >

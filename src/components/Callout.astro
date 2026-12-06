@@ -28,7 +28,7 @@ if (type === "info") {
   @reference "../styles/global.css";
 
   .callout {
-    @apply relative my-4 flex rounded border border-orange-800 bg-orange-100 p-3 text-orange-950 dark:border-orange-200/20 dark:bg-orange-950/20 dark:text-orange-200;
+    @apply border-accent bg-light-link/7 text-light-reading dark:bg-accent/8 dark:text-dark-text-secondary relative my-4 flex rounded border p-3;
   }
 
   .emoji {
@@ -36,15 +36,11 @@ if (type === "info") {
   }
 
   .callout-info {
-    @apply border-blue-800 bg-blue-100 text-blue-950 dark:border-blue-200/20 dark:bg-blue-950/20 dark:text-blue-200;
-  }
-
-  .callout-warning {
-    @apply border-yellow-800 bg-yellow-100 text-yellow-950 dark:border-yellow-200/20 dark:bg-yellow-950/20 dark:text-yellow-200;
+    @apply border-[#2563eb] bg-[#2563eb]/6 dark:border-[#60a5fa] dark:bg-[#60a5fa]/8;
   }
 
   .callout-error {
-    @apply border-red-800 bg-red-100 text-red-950 dark:border-red-200/20 dark:bg-red-950/20 dark:text-red-200;
+    @apply border-[#dc2626] bg-[#dc2626]/6 dark:border-[#f87171] dark:bg-[#f87171]/8;
   }
 
   .callout .callout-content {

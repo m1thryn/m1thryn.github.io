@@ -4,96 +4,88 @@ import Container from "@/components/Container.astro";
 import { SITE, HOME } from "@/consts";
 import { shouldListPage } from "@/lib/utils";
 import ArrowCard from "@/components/ArrowCard.astro";
-import Link from "@/components/Link.astro";
-import Socials from "@/components/Socials.astro";
+import CloudSea from "@/components/CloudSea.astro";
 import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
 
-const blog = (await getCollection("blog"))
-  .filter(shouldListPage)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_POSTS_ON_HOMEPAGE);
+async function latestEntries(collection: "blog" | "projects", limit: number) {
+  const entries = await getCollection(collection, shouldListPage);
+  return entries
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .slice(0, limit);
+}
 
-const projects: CollectionEntry<"projects">[] = (
-  await getCollection("projects")
-)
-  .filter(shouldListPage)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, SITE.NUM_PROJECTS_ON_HOMEPAGE);
+const [blog, projects] = await Promise.all([
+  latestEntries("blog", SITE.NUM_POSTS_ON_HOMEPAGE),
+  latestEntries("projects", SITE.NUM_PROJECTS_ON_HOMEPAGE),
+]);
 ---
 
 <Layout title={HOME.TITLE} description={HOME.DESCRIPTION} route="index">
   <Container>
-    <h1 class="animate text-tn-day-text dark:text-tn-text font-semibold">
-      👋🏻 Welcome to m1thryn's blog
-    </h1>
-    <div class="space-y-16">
-      <section>
-        <article class="space-y-4">
-          <span class="animate">
-            <p>Hey, I'm Ian! I'm a security engineer based in Seattle, WA.</p>
-          </span>
-          <span class="animate">
-            <p>
-              Feel free to <Link href="/blog">check out some of my posts</Link>.
-            </p>
-
-            <p>
-              You can also <Link href="/rss.xml">subscribe to my RSS feed</Link>
-              or <Link href="/about">read more about me</Link>.
-            </p>
-          </span>
-        </article>
-      </section>
-
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-y-2">
-          <h2 class="text-tn-day-text dark:text-tn-text font-semibold">
-            Latest posts
-          </h2>
-          <Link href="/blog"> See all posts </Link>
+    <section aria-labelledby="home-title">
+      <CloudSea>
+        <p class="byline">{SITE.AUTHOR} <span>/</span> Seattle, WA</p>
+        <h1 id="home-title">Security<br /><em>field notes.</em></h1>
+        <p class="intro-copy">
+          I’m a security engineer writing about threat research, tools, and the
+          things I find along the way.
+        </p>
+        <div class="hero-actions">
+          <a href="/blog">Read the blog <span aria-hidden="true">↗</span></a>
+          <a href="/about">About me <span aria-hidden="true">→</span></a>
         </div>
-        <ul class="not-prose flex flex-col gap-4">
-          {
-            blog.map((post) => (
-              <li>
-                <ArrowCard entry={post} />
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+      </CloudSea>
+    </section>
 
-      <section class="animate space-y-6">
-        <div class="flex flex-wrap items-center justify-between gap-y-2">
-          <h2 class="text-tn-day-text dark:text-tn-text font-semibold">
-            Recent projects
-          </h2>
-          <Link href="/projects"> See all projects </Link>
-        </div>
-        <ul class="not-prose flex flex-col gap-4">
-          {
-            projects.map((project) => (
+    <section class="home-section">
+      <div class="section-heading">
+        <h2>Latest posts</h2><a href="/blog"
+          >All posts <span aria-hidden="true">↗</span></a
+        >
+      </div>
+      <ul class="entry-list">
+        {
+          blog.map((post) => (
+            <li>
+              <ArrowCard entry={post} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      projects.length > 0 && (
+        <section class="home-section">
+          <div class="section-heading">
+            <h2>Recent projects</h2>
+            <a href="/projects">
+              All projects <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <ul class="entry-list">
+            {projects.map((project) => (
               <li>
                 <ArrowCard entry={project} />
               </li>
-            ))
-          }
-        </ul>
-      </section>
+            ))}
+          </ul>
+        </section>
+      )
+    }
 
-      <section class="animate space-y-4">
-        <h2 class="text-tn-day-text dark:text-tn-text font-semibold">
-          Say hi 😎
-        </h2>
-        <article>
-          <p>
-            If you want to get in touch with me about something or just to say
-            hi, reach out on social media or send me an email.
-          </p>
-        </article>
-        <Socials />
-      </section>
-    </div>
+    <section class="contact-row" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Say hi <span aria-hidden="true">😎</span></h2>
+        <p>Have a question or just want to chat? Shoot me an email.</p>
+      </div>
+      <a class="email-card email email-href" href={SITE.EMAIL}>
+        <span class="email email-text">{SITE.EMAIL}</span>
+      </a>
+      <noscript
+        ><a class="email-card" href="/about#contact-heading">Get in touch</a
+        ></noscript
+      >
+    </section>
   </Container>
 </Layout>

@@ -2,14 +2,15 @@
 import Search from "astro-pagefind/components/Search";
 ---
 
-<div
+<dialog
+  aria-label="Site search"
   transition:persist
   id="backdrop"
-  class="invisible fixed top-0 left-0 z-50 flex h-screen w-full justify-center bg-[rgba(0,0,0,0.5)] p-6 backdrop-blur-sm"
+  class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none justify-center border-0 bg-transparent p-6 text-inherit backdrop:bg-black/50 backdrop:backdrop-blur-sm open:flex"
 >
   <div
     id="pagefind-container"
-    class="border-tn-day-border bg-tn-day-bg dark:border-tn-border dark:bg-tn-bg-dark m-0 flex h-fit max-h-[80%] w-full max-w-screen-sm flex-col overflow-auto rounded border p-2 px-4 py-3 shadow-lg"
+    class="border-light-border bg-light-card dark:border-dark-border dark:bg-dark-card m-0 flex h-fit max-h-[80%] w-full max-w-screen-sm flex-col overflow-auto rounded border p-2 px-4 py-3 shadow-lg"
   >
     <Search
       id="search"
@@ -23,65 +24,48 @@ import Search from "astro-pagefind/components/Search";
     <div class="dark:prose-invert mr-2 pt-4 pb-1 text-right text-xs">
       Press <span class="prose dark:prose-invert text-xs"
         ><kbd class="">Esc</kbd></span
-      > or click anywhere to close
+      > or click outside the search box to close
     </div>
   </div>
-</div>
+</dialog>
 
-<script is:inline>
-  const magnifyingGlass = document.getElementById("magnifying-glass");
-  const backdrop = document.getElementById("backdrop");
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#backdrop")!;
+  const trigger = document.getElementById("magnifying-glass");
 
-  function openPagefind() {
-    const searchDiv = document.getElementById("search");
-    const search = searchDiv.querySelector("input");
-    setTimeout(() => {
-      search.focus();
-    }, 0);
-    backdrop?.classList.remove("invisible");
-    backdrop?.classList.add("visible");
+  function openSearch() {
+    if (dialog.open) return;
+    dialog.showModal();
+    dialog.querySelector("input")?.focus();
   }
 
-  function closePagefind() {
-    const search = document.getElementById("search");
-    const input = search?.querySelector("input");
-    if (input) input.value = "";
-    backdrop?.classList.remove("visible");
-    backdrop?.classList.add("invisible");
-  }
-
-  // open pagefind
-  magnifyingGlass?.addEventListener("click", () => {
-    openPagefind();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "/") {
-      e.preventDefault();
-      openPagefind();
-    } else if ((e.metaKey || e.ctrlKey) && e.key === "k") {
-      e.preventDefault();
-      openPagefind();
+  trigger?.addEventListener("click", openSearch);
+  document.addEventListener("keydown", (event) => {
+    if (dialog.open || event.defaultPrevented || event.isComposing) return;
+    const editing =
+      event.target instanceof HTMLElement &&
+      (event.target.isContentEditable ||
+        event.target.matches("input, textarea, select"));
+    if (
+      (!editing && event.key === "/") ||
+      ((event.metaKey || event.ctrlKey) && event.key === "k")
+    ) {
+      event.preventDefault();
+      openSearch();
     }
   });
-
-  // close pagefind
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closePagefind();
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    const input = dialog.querySelector("input");
+    if (input?.value) {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     }
   });
-
-  backdrop?.addEventListener("click", (event) => {
-    if (!event.target.closest("#pagefind-container")) {
-      closePagefind();
-    }
-  });
-
-  // prevent form submission
-  const form = document.getElementById("form");
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
+  document.addEventListener("astro:before-swap", () => {
+    if (dialog.open) dialog.close();
   });
 </script>
 
@@ -90,20 +74,20 @@ import Search from "astro-pagefind/components/Search";
     --pagefind-ui-scale: 0.75;
     --pagefind-ui-border-width: 1px;
     --pagefind-ui-border-radius: 3px;
-    --pagefind-ui-font: "Geist", sans-serif;
-    --pagefind-ui-primary: #3d5cbf;
-    --pagefind-ui-text: #1e2140;
-    --pagefind-ui-background: #dadef4;
-    --pagefind-ui-border: #8590c5;
-    --pagefind-ui-tag: #c4cce6;
+    --pagefind-ui-font: var(--font-sans);
+    --pagefind-ui-primary: var(--color-light-link);
+    --pagefind-ui-text: var(--color-light-text);
+    --pagefind-ui-background: var(--color-light-card);
+    --pagefind-ui-border: var(--color-light-border);
+    --pagefind-ui-tag: var(--color-light-surface);
   }
 
   .dark {
-    --pagefind-ui-primary: #c0caf5;
-    --pagefind-ui-text: #c0caf5;
-    --pagefind-ui-background: #16161e;
-    --pagefind-ui-border: #3b4261;
-    --pagefind-ui-tag: #292e42;
+    --pagefind-ui-primary: var(--color-dark-link);
+    --pagefind-ui-text: var(--color-dark-text);
+    --pagefind-ui-background: var(--color-dark-card);
+    --pagefind-ui-border: var(--color-dark-border);
+    --pagefind-ui-tag: var(--color-dark-surface);
   }
 
   #search input {

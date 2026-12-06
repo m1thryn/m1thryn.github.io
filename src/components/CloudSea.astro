@@ -1,0 +1,162 @@
+<cloud-sea>
+  <figure>
+    <div class="cover">
+      <div class="cover-copy"><slot /></div><div
+        class="scene"
+        role="img"
+        aria-label="A low sun lights the tops of drifting clouds in orange, drawn in ASCII."
+      >
+        <img
+          src="/images/cloud-sea.svg"
+          alt=""
+          width="1000"
+          height="500"
+          fetchpriority="high"
+        />
+        <canvas hidden aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <figcaption>
+      <a href="https://ascii.rest/cloud-sea/"
+        >Cloud Sea <span> / ascii.rest</span></a
+      >
+      <button type="button" hidden>Play animation</button>
+    </figcaption>
+  </figure>
+</cloud-sea>
+
+<script>
+  import { mount } from "ascii.rest";
+  import * as cloudSea from "@/lib/cloud-sea";
+
+  class CloudSea extends HTMLElement {
+    cleanup?: () => void;
+
+    connectedCallback() {
+      const canvas = this.querySelector("canvas");
+      const button = this.querySelector("button");
+      if (!canvas || !button || !canvas.getContext("2d")) return;
+
+      const preference = matchMedia("(prefers-reduced-motion: reduce)");
+      let stop: (() => void) | undefined;
+      let elapsed = 0;
+      let frame: ReturnType<typeof cloudSea.default>;
+      const play = () => {
+        frame ??= cloudSea.default();
+        const offset = elapsed;
+        canvas.hidden = false;
+        stop = mount(
+          canvas,
+          {
+            meta: cloudSea.meta,
+            default: () => (time, env) => {
+              elapsed = offset + time;
+              return frame(elapsed, env);
+            },
+          },
+          { motion: true },
+        );
+        button.textContent = "Pause animation";
+      };
+      const pause = () => {
+        stop?.();
+        stop = undefined;
+        button.textContent = "Play animation";
+      };
+      const toggle = () => (stop ? pause() : play());
+      const followPreference = () => {
+        pause();
+        if (!preference.matches) play();
+      };
+
+      button.hidden = false;
+      button.addEventListener("click", toggle);
+      preference.addEventListener("change", followPreference);
+      followPreference();
+      this.cleanup = () => {
+        pause();
+        button.removeEventListener("click", toggle);
+        preference.removeEventListener("change", followPreference);
+      };
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+
+  customElements.define("cloud-sea", CloudSea);
+</script>
+
+<style>
+  cloud-sea {
+    display: block;
+  }
+  figure {
+    margin: 0;
+  }
+  .cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0e0e0f;
+    color: #f7f6f3;
+  }
+  .cover-copy {
+    width: 44%;
+    padding: clamp(1.5rem, 3.8vw, 3.25rem);
+  }
+  .scene {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 24%;
+    background: #0e0e0f;
+    mask-image: linear-gradient(90deg, transparent, black 30%);
+  }
+  img,
+  canvas {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 48%;
+  }
+  canvas[hidden],
+  button[hidden] {
+    display: none;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.4rem;
+    color: var(--link);
+    font: 0.84rem/1.4 var(--font-mono);
+  }
+  figcaption span {
+    color: var(--muted);
+  }
+  button {
+    padding: 0.25rem 0.1rem;
+    cursor: pointer;
+  }
+  a:hover,
+  button:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 700px) {
+    .cover-copy {
+      width: 100%;
+      padding: 1.3rem 1.25rem 0.7rem;
+    }
+    .scene {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 2.6;
+      mask-image: linear-gradient(180deg, transparent, black 15%);
+    }
+  }
+</style>

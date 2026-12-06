@@ -1,5 +1,5 @@
 {
-  "name": "astro-micro",
+  "name": "m1thryn.github.io",
   "type": "module",
   "private": true,
   "version": "0.0.2",
@@ -27,6 +27,7 @@
     "@expressive-code/plugin-line-numbers": "^0.41.7",
     "@fontsource/geist-sans": "^5.2.5",
     "@tailwindcss/vite": "^4.3.0",
+    "ascii.rest": "0.4.0",
     "astro": "^6.3.6",
     "astro-expressive-code": "^0.41.7",
     "astro-og-canvas": "^0.11.1",

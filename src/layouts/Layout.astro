@@ -9,17 +9,22 @@ type Props = {
   title: string;
   description: string;
   route: string;
+  canonicalPath?: string;
 };
 
-const { title, description } = Astro.props;
+const { title, description, route, canonicalPath } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Head title={`${title} | ${SITE.TITLE}`} description={description} />
+    <Head
+      title={`${title} | ${SITE.TITLE}`}
+      description={description}
+      canonicalPath={canonicalPath}
+    />
   </head>
-  <body>
+  <body data-route={route}>
     <Header />
     <main>
       <slot />

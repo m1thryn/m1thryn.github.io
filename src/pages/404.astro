@@ -1,21 +1,60 @@
 ---
+import notFound from "ascii.rest/pieces/not-found";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/Container.astro";
 import BackToPrevious from "@/components/BackToPrevious.astro";
-import { SITE } from "@/consts";
+
+const firstFrame = notFound({ title: "", message: "" })(0, { paper: false });
 ---
 
-<Layout title="404" description={SITE.DESCRIPTION} route="404">
+<Layout
+  title="404 — Page not found"
+  description="Page not found."
+  route="404"
+  canonicalPath="/404.html"
+>
   <Container>
-    <div class="mt-16 grid place-items-center gap-3">
-      <h4
-        class="animate text-tn-day-text dark:text-tn-text text-2xl font-semibold"
-      >
-        404: Page not found
-      </h4>
-      <span class="animate">
-        <BackToPrevious href="/">Go to home page</BackToPrevious>
-      </span>
+    <div class="grid justify-items-center gap-4 py-8 text-center">
+      <h1 class="sr-only">Page not found</h1>
+      <not-found-ghost aria-hidden="true">
+        <pre>{firstFrame}</pre>
+      </not-found-ghost>
+      <BackToPrevious href="/">Back to home</BackToPrevious>
     </div>
   </Container>
 </Layout>
+
+<script>
+  import { mount } from "ascii.rest";
+  import * as notFound from "ascii.rest/pieces/not-found";
+
+  class NotFoundGhost extends HTMLElement {
+    stop?: () => void;
+
+    connectedCallback() {
+      const art = this.querySelector("pre");
+      if (art) this.stop = mount(art, notFound, { title: "", message: "" });
+    }
+
+    disconnectedCallback() {
+      this.stop?.();
+    }
+  }
+
+  customElements.define("not-found-ghost", NotFoundGhost);
+</script>
+
+<style>
+  not-found-ghost {
+    display: block;
+    width: min(100%, 360px);
+    container-type: inline-size;
+    color: var(--link);
+  }
+  pre {
+    margin: 0;
+    font: 2.7cqi / 1 monospace;
+    white-space: pre;
+    text-align: center;
+  }
+</style>
