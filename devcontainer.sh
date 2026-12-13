@@ -26,7 +26,7 @@ check_workspace() {
 }
 
 check_docker() {
-  if ! command -v docker &>/dev/null; then
+  if ! command -v docker &>/dev/null && ! command -v podman &>/dev/null; then
     echo "Error: Docker is not installed or not in PATH." >&2
     exit 1
   fi
